@@ -1,0 +1,6 @@
+/pingboard
+/dist/
+*.jsonl
+status.html
+status.json
+coverage.out
