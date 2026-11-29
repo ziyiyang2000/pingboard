@@ -9,6 +9,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"strings"
 	"time"
 
@@ -21,7 +22,17 @@ import (
 )
 
 // Version is overridden at build time with -ldflags "-X ...cli.Version=v0.1.0".
+// When installed with "go install ...@vX.Y.Z" it falls back to the module version.
 var Version = "dev"
+
+func init() {
+	if Version != "dev" {
+		return
+	}
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		Version = info.Main.Version
+	}
+}
 
 // Exit codes.
 const (
