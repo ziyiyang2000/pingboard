@@ -1,0 +1,30 @@
+# Example pingboard configuration.
+title: Example status page
+
+defaults:
+  timeout: 5s
+  interval: 30s
+  headers:
+    Accept: "*/*"
+  expect:
+    status: [200]
+
+targets:
+  - name: example-site
+    url: https://example.com
+    expect:
+      body_contains: Example Domain
+      max_latency: 1500ms
+    tags: [web]
+
+  - name: github-api
+    url: https://api.github.com/zen
+    headers:
+      Accept: application/vnd.github+json
+    tags: [api]
+
+  - name: httpbin-503
+    # Deliberately failing endpoint, so the page shows what an outage looks like.
+    url: https://httpbin.org/status/503
+    interval: 1m
+    tags: [demo]
